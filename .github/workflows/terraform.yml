@@ -18,6 +18,8 @@ permissions:
   id-token: write
   contents: read
   pull-requests: write
+
+  
   
 jobs:
 
@@ -62,10 +64,11 @@ jobs:
           framework: terraform
           soft_fail: true
 
+      # 7. Run Gitleaks
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          working_directory: ${{ env.TF_WORKING_DIR }}
 
   terraform-init-plan:
     name: Terraform Init and Validate and plan
