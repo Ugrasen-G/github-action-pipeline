@@ -69,8 +69,8 @@ jobs:
       # 7. Run Gitleaks
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # env:
+          # GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   terraform-init-plan:
     name: Terraform Init and Validate and plan
