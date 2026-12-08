@@ -1,11 +1,81 @@
 # name: Terraform Azure Infra Deployment pipeline
 
+
+# name: Terraform Multi Environment Pipeline
+
 # on:
 #   push:
-#     branches: [ "feature/*" ]
+#     branches:
+#       - develop
+#       - qa
+#       - main
 
-#   pull_request:
-#     branches: [ "main" ]
+#   workflow_dispatch:
+#     inputs:
+#       environment:
+#         description: Select Environment
+#         required: true
+#         type: choice
+#         options:
+#           - dev
+#           - qa
+#           - prod
+
+# permissions:
+#   id-token: write
+#   contents: read
+
+# env:
+#   ARM_USE_OIDC: true
+#   ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+#   ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+#   ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+# jobs:
+
+#   terraform:
+#     name: Terraform Deployment
+
+#     runs-on: ubuntu-latest
+
+#     environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || 'prod') }}
+
+#     defaults:
+#       run:
+#         working-directory: environments/${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || 'prod') }}
+
+#     steps:
+
+#       - name: Checkout Code
+#         uses: actions/checkout@v4
+
+#       - name: Azure Login using OIDC
+#         uses: azure/login@v2
+#         with:
+#           client-id: ${{ secrets.AZURE_CLIENT_ID }}
+#           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+#           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+#       - name: Setup Terraform
+#         uses: hashicorp/setup-terraform@v3
+#         with:
+#           terraform_version: 1.10.5
+
+#       - name: Terraform Format
+#         run: terraform fmt -check -recursive ../../
+
+#       - name: Terraform Init
+#         run: terraform init
+
+#       - name: Terraform Validate
+#         run: terraform validate
+
+#       - name: Terraform Plan
+#         run: terraform plan -out=tfplan
+
+#       - name: Terraform Apply
+#         if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+#         run: terraform apply -auto-approve tfplan
 
 on:
   push:
@@ -180,13 +250,13 @@ jobs:
           TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}    
 
       # 6. Terraform apply
-      # - name: Terraform Apply
-      #   if: github.ref == 'refs/heads/main'
-      #   run: terraform apply -input=false -auto-approve tfplan
-      #   env:
-      #     TF_LOG: INFO  
-      #     TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
-      #     TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}
+      - name: Terraform Apply
+        if: github.ref == 'refs/heads/main'
+        run: terraform apply -input=false -auto-approve tfplan
+        env:
+          TF_LOG: INFO  
+          TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
+          TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}
 
 
   terraform-destroy:
@@ -232,11 +302,11 @@ jobs:
           TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}      
  
       # 6. Terraform Destroy
-      - name: Terraform Destroy
-        if: github.ref == 'refs/heads/main'
-        run: terraform apply -input=false -auto-approve tfplan-destroy
-        env:
-          TF_LOG: INFO 
-          TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
-          TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }} 
+      # - name: Terraform Destroy
+      #   if: github.ref == 'refs/heads/main'
+      #   run: terraform apply -input=false -auto-approve tfplan-destroy
+      #   env:
+      #     TF_LOG: INFO 
+      #     TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
+      #     TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }} 
      
