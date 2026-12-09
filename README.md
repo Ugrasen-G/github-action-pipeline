@@ -460,14 +460,6 @@ Infrastructure as Code
 ---
 
 ## ⭐ Conclusion
-
+##Reference docs- https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates ##Reference github - https://github.com/TechSckoolByVijay
 This project demonstrates how Terraform can be integrated with GitHub Actions to automate Azure infrastructure deployment while maintaining separate **Development and Production environments** and reusable Terraform modules.
 
-```
-
-### Ek important point bhai
-
-Tumhare screenshot ke according **actual `main.tf` aur module files ka content mujhe nahi dikh raha**, sirf folder structure dikh raha hai. Isliye upar README tumhare **structure ke exactly according** hai, lekin Azure me exactly kaunse resources create ho rahe hain woh maine assume nahi kiya hai.
-
-Agar tum **poora project ZIP upload** kar do, main uske actual code ko read karke **100% exact README.md** bana sakta hoon—jisme actual resources, modules, variables, Dev/Prod flow aur `terraform.yml` ka exact workflow explain hoga.
-```
