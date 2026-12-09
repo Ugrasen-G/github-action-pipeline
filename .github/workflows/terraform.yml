@@ -143,7 +143,7 @@ jobs:
       #     # GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   terraform-init-plan:
-    name: Terraform Init and Validate and plan
+    name: Terraform Init and plan
     needs: lint-and-scan
     runs-on: ubuntu-latest
     defaults:
@@ -275,6 +275,7 @@ jobs:
   terraform-destroy:
     name: Terraform Destroy
     needs: terraform-apply
+    if: always()
     runs-on: ubuntu-latest
     defaults:
       run:
