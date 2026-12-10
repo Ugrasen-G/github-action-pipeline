@@ -104,7 +104,7 @@ jobs:
 
       # 1. checkout code
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v2
 
       # 2. Setup Terraform
       - name: Setup Terraform
@@ -145,6 +145,7 @@ jobs:
   terraform-init-plan:
     name: Terraform Init and plan
     needs: lint-and-scan
+    if: success()
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -223,6 +224,7 @@ jobs:
   terraform-apply:
     name: Terraform apply
     needs: Manual-approval
+    if: success()
     runs-on: ubuntu-latest
     defaults:
       run:
