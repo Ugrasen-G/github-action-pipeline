@@ -83,7 +83,7 @@ jobs:
   terraform-init-plan:
     name: Terraform Init and plan
     needs: lint-and-scan
-    if: success()
+    if: always()
     runs-on: ubuntu-latest
     defaults:
       run:
