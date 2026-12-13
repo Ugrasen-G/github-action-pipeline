@@ -3,6 +3,8 @@ variable "rgs" {
   type = map(object({
     name     = string
     location = string
+    managed_by = string
+    tags = map(string)
   }))
 }
 variable "stg" {
@@ -19,6 +21,7 @@ variable "vnet" {
     name                = string
     location            = string
     resource_group_name = string
+    address_space       = list(string)
   }))
 }
 variable "subnet" {
