@@ -68,7 +68,7 @@ variable "keyvault" {
     name                = string
     location            = string
     resource_group_name = string
-    key_name           = string
+    key_password       = string
     key_username       = string 
     sku_name           = string
   }))
