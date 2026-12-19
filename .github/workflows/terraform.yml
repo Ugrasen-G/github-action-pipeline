@@ -35,14 +35,10 @@ jobs:
   lint-and-scan:
     name: 'Lint and Security Scan'
     runs-on: ubuntu-latest
-    # environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || 'prod') }}
-    # defaults:
-    #   run:
-    #     working-directory: environments/${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || 'prod') }}
-    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || github.ref == 'refs/heads/main' && 'prod' || 'dev') }}
+    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'testing' || github.ref == 'refs/heads/main' && 'prod' || 'dev') }}
     defaults:
       run:
-        working-directory: environments/${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'qa' || github.ref == 'refs/heads/main' && 'prod' || 'dev') }}
+        working-directory: environments/${{ github.event_name == 'workflow_dispatch' && inputs.environment || (github.ref == 'refs/heads/develop' && 'dev' || github.ref == 'refs/heads/qa' && 'testing' || github.ref == 'refs/heads/main' && 'prod' || 'dev') }}
         
     steps:
 

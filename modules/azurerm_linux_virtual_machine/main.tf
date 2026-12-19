@@ -35,6 +35,15 @@ data "azurerm_network_interface" "nic" {
   admin_password = data.azurerm_key_vault_secret.password[each.key].value
   disable_password_authentication = false
   
+  #custom data script for Nginx installation
+  custom_data = base64encode(replace(<<-EOF
+  # !/bin/bash
+  sudo apt update
+  sudo apt install nginx -y
+  EOF 
+   , "\r\n", "\n"))
+
+
 os_disk {
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"
