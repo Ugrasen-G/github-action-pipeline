@@ -191,7 +191,7 @@ jobs:
           
       # 5. Terraform Plan
       - name: Terraform Plan
-        if: github.ref == 'refs/heads/main'
+        # if: github.ref == 'refs/heads/main'
         run: terraform plan -input=false -out=tfplan
         env:
           TF_LOG: INFO  
@@ -199,13 +199,13 @@ jobs:
           TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}    
 
       # 6. Terraform apply
-      # - name: Terraform Apply
-      #   if: github.ref == 'refs/heads/main'
-      #   run: terraform apply -input=false -auto-approve tfplan
-      #   env:
-      #     TF_LOG: INFO  
-      #     TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
-      #     TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}
+      - name: Terraform Apply
+        # if: github.ref == 'refs/heads/main'
+        run: terraform apply -input=false -auto-approve tfplan
+        env:
+          TF_LOG: INFO  
+          TF_VAR_vm_username: ${{ secrets.TF_VAR_VM_USERNAME }}
+          TF_VAR_vm_password: ${{ secrets.TF_VAR_VM_PASSWORD }}
 
 
   terraform-destroy:
@@ -244,7 +244,7 @@ jobs:
       
       # 5. Terraform Destroy Plan
       - name: Terraform Destroy Plan
-        if: github.ref == 'refs/heads/main'
+        # if: github.ref == 'refs/heads/main'
         run: terraform plan -destroy -input=false -out=tfplan-destroy
         env:
           TF_LOG: INFO
@@ -253,7 +253,7 @@ jobs:
  
       # 6. Terraform Destroy
       - name: Terraform Destroy
-        if: github.ref == 'refs/heads/main'
+        # if: github.ref == 'refs/heads/main'
         run: terraform apply -input=false -auto-approve tfplan-destroy
         env:
           TF_LOG: INFO 
