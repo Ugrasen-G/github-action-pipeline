@@ -38,6 +38,19 @@ jobs:
     steps:
       - name: checkout code
         uses: actions/checkout@v4
+       
+      # SonarQube quality gate report
+      - name: SonarQube Report
+        uses: S1riU5/sonarqube-quality-gate-action@v0.0.1
+        # with:
+          # sonar-project-key: 
+          # sonar-host-url: 
+          # sonar-token: 
+          # github-token: # optional
+          # disable-pr-comment: # optional, default is false
+          # fail-on-quality-gate-error: # optional, default is false
+          # branch: # optional
+          # pull-request: # optional
 
       - name: Run application test
         run: |
