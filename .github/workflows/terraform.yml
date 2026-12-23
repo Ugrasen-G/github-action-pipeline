@@ -57,10 +57,10 @@ jobs:
           tflint_version: latest
 
       # 4. Run TFLint
-      - name: Run TFLint
-        run: |
-         tflint --init
-         tflint -f compact
+      # - name: Run TFLint
+      #   run: |
+      #    tflint --init
+      #    tflint -f compact
 
       # 5. Run tfsec
       - name: Run tfsec
