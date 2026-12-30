@@ -132,7 +132,7 @@ security_rules = {
   }
   PostgreSQL = {
     resource_group_name         = "kp2"
-    name                        = "nsg-rule4"
+    name                        = "nsg-rule44"
     priority                    = 140
     direction                   = "Inbound"
     access                      = "Allow"
